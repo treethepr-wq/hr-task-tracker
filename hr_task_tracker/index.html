@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>HR Task Tracker</h1>
+        <div class="calendar-header">
+            <button id="prevMonth">ก่อนหน้า</button>
+            <h2 id="currentMonthYear"></h2>
+            <button id="nextMonth">ถัดไป</button>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <button id="addTaskBtn">เพิ่มงานใหม่</button>
+    </div>
+
+    <div id="addTaskModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>เพิ่มงานใหม่</h2>
+            <form id="taskForm">
+                <label for="taskDate">วันที่ส่งงาน/เวลา:</label>
+                <input type="datetime-local" id="taskDate" name="taskDate" required>
+                
+                <label for="taskDetails">รายละเอียดงาน:</label>
+                <textarea id="taskDetails" name="taskDetails" rows="4" required></textarea>
+                
+                <label for="taskType">ประเภทงาน:</label>
+                <select id="taskType" name="taskType" required>
+                    <option value="Recruitment">Recruitment</option>
+                    <option value="Training&Activities">Training & Activities</option>
+                    <option value="Documents">Documents</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+
+                <label for="taskRecipient">ส่งให้ใคร:</label>
+                <input type="text" id="taskRecipient" name="taskRecipient" required>
+
+                <label for="taskPriority">ความสำคัญงาน:</label>
+                <select id="taskPriority" name="taskPriority" required>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <label for="taskNotes">หมายเหตุ:</label>
+                <textarea id="taskNotes" name="taskNotes" rows="2"></textarea>
+                
+                <button type="submit">บันทึกงาน</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="dailyTaskModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="dailyTaskTitle"></h2>
+            <div id="dailyTaskList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
